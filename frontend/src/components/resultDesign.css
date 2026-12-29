@@ -1,0 +1,290 @@
+/*
+ * Result page & ToolCard visual styles adapted from design/VyomVyas4765/
+ * using tokens from frontend/src/styles/tokens.css (.light and .dark).
+ */
+
+.res-shell {
+  display: grid;
+  gap: var(--spacing-6, 1.5rem);
+}
+
+/* ---------- Ink-stamp badges ---------- */
+.stamp {
+  --st: var(--crimson);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--st);
+  border-radius: 5px;
+  transform: rotate(-2.5deg);
+  box-shadow:
+    inset 0 0 0 1.5px var(--st),
+    inset 0 0 0 3.5px transparent,
+    inset 0 0 0 4.5px color-mix(in srgb, var(--st) 45%, transparent);
+  user-select: none;
+}
+
+.stamp.found {
+  --st: var(--crimson);
+}
+
+.stamp.nothing {
+  --st: var(--green);
+}
+
+.stamp.timeout {
+  --st: var(--gold);
+}
+
+.stamp.error {
+  --st: var(--crimson);
+  background: var(--crimson);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--crimson);
+}
+
+.stamp.skipped {
+  --st: var(--ink-muted);
+}
+
+.stamp.running {
+  --st: var(--ink-muted);
+  transform: none;
+  box-shadow: none;
+  padding: 0;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Captured / Verdict circular seal ---------- */
+.verdict-seal {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  transform: rotate(-11deg);
+  flex: none;
+  white-space: nowrap;
+  color: var(--seal-color, var(--crimson));
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 0 0 2.5px var(--seal-color, var(--crimson)),
+    inset 0 0 0 6.5px transparent,
+    inset 0 0 0 8px var(--seal-color, var(--crimson));
+  user-select: none;
+}
+
+.verdict-seal small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  margin-top: 4px;
+}
+
+/* ---------- Summary header & banner ---------- */
+.res-card {
+  border-radius: 16px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+}
+
+.res-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: 13px;
+  border: 1px solid var(--line);
+}
+
+.res-flagline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 12px;
+  background: var(--paper-high);
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 1.5vw, 19px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--crimson);
+  min-width: 0;
+}
+
+/* ---------- Tool cards ---------- */
+.tool-card {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px 16px;
+  border-radius: 14px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.tool-card.is-found {
+  background: color-mix(in srgb, var(--paper-raised) 91%, var(--crimson));
+  border-color: color-mix(in srgb, var(--line) 55%, var(--crimson));
+}
+
+.tool-card.is-error {
+  border-color: color-mix(in srgb, var(--line) 50%, var(--crimson));
+}
+
+.tool-card.is-timeout {
+  border-color: color-mix(in srgb, var(--line) 55%, var(--gold));
+}
+
+/* ---------- Line-numbered monospace output ---------- */
+.tool-output-box {
+  border-radius: 10px;
+  background: var(--paper-high);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.tool-output-scroll {
+  max-height: 320px;
+  overflow: auto;
+  padding: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.tool-output-line {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 12px;
+  padding: 1px 14px 1px 8px;
+}
+
+.tool-output-line:hover {
+  background: color-mix(in srgb, var(--paper-raised) 65%, transparent);
+}
+
+.tool-output-ln {
+  user-select: none;
+  text-align: right;
+  color: var(--ink-muted);
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-output-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.flag-highlight {
+  background: var(--blossom);
+  color: var(--crimson);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-weight: 700;
+}
+
+/* ---------- Sliding-panel tabs ---------- */
+.res-tablist {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.res-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.res-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.res-tab:hover {
+  color: var(--ink);
+}
+
+.res-tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.res-tab-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 9px;
+  background: var(--paper-high);
+  box-shadow: inset 0 -2px 0 var(--crimson);
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  .tool-card {
+    padding: 15px 14px 14px;
+  }
+
+  .res-tablist {
+    display: flex;
+    width: 100%;
+  }
+
+  .res-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp,
+  .verdict-seal {
+    transition: none;
+  }
+}
